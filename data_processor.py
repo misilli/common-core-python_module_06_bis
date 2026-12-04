@@ -18,7 +18,7 @@ class DataProcessor(abc.ABC):
     def output(self) -> tuple[int, str]:
         value = self._data.pop(0)
         rank = self._rank
-        self._rank += 1
+        self._rank = self._rank + 1
         return rank, value
 
 
@@ -76,6 +76,8 @@ class LogProcessor(DataProcessor):
 
     def validate(self, data: typing.Any) -> bool:
         if isinstance(data, dict):
+            if "log_level" not in data or "log_message" not in data:
+                return False
             for key, value in data.items():
                 if not isinstance(key, str) or not isinstance(value, str):
                     return False
@@ -87,10 +89,60 @@ class LogProcessor(DataProcessor):
             return True
         return False
 
+    def ingest(self, data: dict[str, str] | list[dict[str, str]]) -> None:
+        if not self.validate(data):
+            raise ValueError("Improper log data")
+        if isinstance(data, list):
+            for entry in data:
+                self._data.append(
+                    f"{entry['log_level']}: {entry['log_message']}"
+                )
+        else:
+            self._data.append(
+                f"{data['log_level']}: {data['log_message']}"
+            )
+
 
 def main() -> None:
     print("=== Code Nexus - Data Processor ===")
     print()
+    print("Testing Numeric Processor...")
+    numeric = NumericProcessor()
+    print(f"Trying to validate input '42': {numeric.validate(42)}")
+    print(f"Trying to validate input 'Hello': {numeric.validate('Hello')}")
+
+    print("Test invalid ingestion of string 'foo' without prior validation:")
+    try:
+        numeric.ingest("foo")
+    except ValueError as exc:
+        print(f"Got exception: {exc}")
+
+    numeric.ingest([1, 2, 3, 4, 5])
+    print("Processing data: [1, 2, 3, 4, 5]")
+    print("Extracting 3 values...")
+    for _ in range(3):
+        rank, value = numeric.output()
+        print(f"Numeric value {rank}: {value}")
+    print()
+    print("Testing Text Processor...")
+    text = TextProcessor()
+    print(f"Trying to validate input '42': {numeric.validate(42)}")
+    print("Processing data: ['Hello', 'Nexus', 'World']")
+    text.ingest(["Hello", "Nexus", "World"])
+    print("Extracting 1 values...")
+    rank, value = text.output()
+    print(f"Text value {rank}: {value}")
+    print()
+    print("Testing Log Processor...")
+    log = LogProcessor()
+    print(f"Trying to validate input 'Hello': {log.validate('Hello')}")
+    print("Processing data: [{'log_level': 'NOTICE', 'log_message': 'Connection to server'}, {'log_level': 'ERROR', 'log_message': 'Unauthorized access!!'}]")
+    log.ingest([{'log_level': 'NOTICE', 'log_message': 'Connection to server'}, {'log_level': 'ERROR', 'log_message': 'Unauthorized access!!'}])
+    print("Extracting 2 values...")
+    rank, value = log.output()
+    print(f"Log value {rank}: {value}")
+    rank, value = log.output()
+    print(f"Log value {rank}: {value}")
 
 
 if __name__ == "__main__":
