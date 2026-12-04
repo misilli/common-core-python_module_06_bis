@@ -136,8 +136,16 @@ def main() -> None:
     print("Testing Log Processor...")
     log = LogProcessor()
     print(f"Trying to validate input 'Hello': {log.validate('Hello')}")
-    print("Processing data: [{'log_level': 'NOTICE', 'log_message': 'Connection to server'}, {'log_level': 'ERROR', 'log_message': 'Unauthorized access!!'}]")
-    log.ingest([{'log_level': 'NOTICE', 'log_message': 'Connection to server'}, {'log_level': 'ERROR', 'log_message': 'Unauthorized access!!'}])
+    print("Processing data: [{'log_level': ", end="")
+    print("'NOTICE', 'log_message': 'Connection to", end="")
+    print(" server'}, {'log_level': 'ERROR', ", end="")
+    print("'log_message': 'Unauthorized access!!'}]")
+    logs = [
+        {'log_level': 'NOTICE', 'log_message': 'Connection to server'},
+        {'log_level': 'ERROR', 'log_message': 'Unauthorized access!!'},
+    ]
+    print(f"Processing data: {logs}")
+    log.ingest(logs)
     print("Extracting 2 values...")
     rank, value = log.output()
     print(f"Log value {rank}: {value}")

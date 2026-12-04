@@ -1,11 +1,12 @@
-import abc
 import typing
 import data_stream
 import data_processor
 
+
 class ExportPlugin(typing.Protocol):
     def process_output(self, data: list[tuple[int, str]]) -> None:
         ...
+
 
 class CSVExport:
     def process_output(self, data: list[tuple[int, str]]) -> None:
@@ -19,12 +20,14 @@ class JSONExport:
         items = ", ".join(f'"item_{rank}": "{value}"' for rank, value in data)
         print("{" + items + "}")
 
+
 class DataStream(data_stream.DataStream):
     def output_pipeline(self, nb: int, plugin: ExportPlugin) -> None:
         for i in range(len(self.processors)):
             remaining = self.totals[i] - self.consumed[i]
             data = [self.consume(i) for _ in range(min(nb, remaining))]
             plugin.process_output(data)
+
 
 def data_pipeline() -> None:
     print("=== Code Nexus - Data Pipeline ===")

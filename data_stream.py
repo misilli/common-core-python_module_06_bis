@@ -100,6 +100,5 @@ def data_stream() -> None:
     stream.print_processors_stats()
 
 
-
 if __name__ == "__main__":
     data_stream()
