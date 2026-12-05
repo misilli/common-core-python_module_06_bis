@@ -126,7 +126,7 @@ def main() -> None:
     print()
     print("Testing Text Processor...")
     text = TextProcessor()
-    print(f"Trying to validate input '42': {numeric.validate(42)}")
+    print(f"Trying to validate input '42': {text.validate(42)}")
     print("Processing data: ['Hello', 'Nexus', 'World']")
     text.ingest(["Hello", "Nexus", "World"])
     print("Extracting 1 value...")
