@@ -129,7 +129,7 @@ def main() -> None:
     print(f"Trying to validate input '42': {numeric.validate(42)}")
     print("Processing data: ['Hello', 'Nexus', 'World']")
     text.ingest(["Hello", "Nexus", "World"])
-    print("Extracting 1 values...")
+    print("Extracting 1 value...")
     rank, value = text.output()
     print(f"Text value {rank}: {value}")
     print()
@@ -144,13 +144,12 @@ def main() -> None:
         {'log_level': 'NOTICE', 'log_message': 'Connection to server'},
         {'log_level': 'ERROR', 'log_message': 'Unauthorized access!!'},
     ]
-    print(f"Processing data: {logs}")
     log.ingest(logs)
     print("Extracting 2 values...")
     rank, value = log.output()
-    print(f"Log value {rank}: {value}")
+    print(f"Log entry {rank}: {value}")
     rank, value = log.output()
-    print(f"Log value {rank}: {value}")
+    print(f"Log entry {rank}: {value}")
 
 
 if __name__ == "__main__":
