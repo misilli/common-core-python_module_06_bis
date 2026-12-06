@@ -1,6 +1,7 @@
 import abc
 import ex3
 
+
 class InvalidStrategyError(Exception):
     pass
 
