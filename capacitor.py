@@ -1,4 +1,5 @@
-import ex3 
+import ex3
+
 
 def capacitor() -> None:
     print("Testing Creature with transform capability")

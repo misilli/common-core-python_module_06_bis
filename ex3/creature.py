@@ -1,5 +1,6 @@
 import abc
 
+
 class Creature(abc.ABC):
     def __init__(self, name: str, creature_type: str) -> None:
         self.name = name
@@ -8,21 +9,23 @@ class Creature(abc.ABC):
     @abc.abstractmethod
     def attack(self) -> str:
         ...
-        
+
     def describe(self) -> str:
         return f"{self.name} is a {self.creature_type} type Creature"
+
 
 class TransformCapability(abc.ABC):
     def __init__(self) -> None:
         self.transformed = False
-        
+
     @abc.abstractmethod
     def transform(self) -> str:
         ...
-        
+
     @abc.abstractmethod
     def revert(self) -> str:
         ...
+
 
 class Flameling(Creature):
     def __init__(self) -> None:
@@ -38,6 +41,7 @@ class Pyrodon(Creature):
 
     def attack(self) -> str:
         return "Pyrodon uses Flamethrower!"
+
 
 class Shiftling(Creature, TransformCapability):
     def __init__(self) -> None:
@@ -57,6 +61,7 @@ class Shiftling(Creature, TransformCapability):
         self.transformed = False
         return "Shiftling returns to normal."
 
+
 class Morphagon(Creature, TransformCapability):
     def __init__(self) -> None:
         Creature.__init__(self, "Morphagon", "Normal/Dragon")
@@ -75,6 +80,7 @@ class Morphagon(Creature, TransformCapability):
         self.transformed = False
         return "Morphagon stabilizes its form."
 
+
 class CreatureFactory(abc.ABC):
     @abc.abstractmethod
     def create_base(self) -> Creature:
@@ -91,7 +97,6 @@ class FlameFactory(CreatureFactory):
 
     def create_evolved(self) -> Creature:
         return Pyrodon()
-    
 
 
 class TransformCreatureFactory(CreatureFactory):
