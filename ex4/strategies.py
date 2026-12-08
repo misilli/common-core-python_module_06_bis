@@ -1,26 +1,27 @@
-import abc
-import ex3
+from abc import ABC, abstractmethod
+
+from ex3.creature import Creature, TransformCapability
 
 
 class InvalidStrategyError(Exception):
     pass
 
 
-class BattleStrategy(abc.ABC):
-    @abc.abstractmethod
-    def is_valid(self, creature: ex3.Creature) -> bool:
+class BattleStrategy(ABC):
+    @abstractmethod
+    def is_valid(self, creature: Creature) -> bool:
         ...
 
-    @abc.abstractmethod
-    def act(self, creature: ex3.Creature) -> None:
+    @abstractmethod
+    def act(self, creature: Creature) -> None:
         ...
 
 
 class NormalStrategy(BattleStrategy):
-    def is_valid(self, creature: ex3.Creature) -> bool:
+    def is_valid(self, creature: Creature) -> bool:
         return True
 
-    def act(self, creature: ex3.Creature) -> None:
+    def act(self, creature: Creature) -> None:
         if not self.is_valid(creature):
             raise InvalidStrategyError(
                 f"Invalid Creature '{creature.name}' "
@@ -30,11 +31,11 @@ class NormalStrategy(BattleStrategy):
 
 
 class AggressiveStrategy(BattleStrategy):
-    def is_valid(self, creature: ex3.Creature) -> bool:
-        return isinstance(creature, ex3.TransformCapability)
+    def is_valid(self, creature: Creature) -> bool:
+        return isinstance(creature, TransformCapability)
 
-    def act(self, creature: ex3.Creature) -> None:
-        if not isinstance(creature, ex3.TransformCapability):
+    def act(self, creature: Creature) -> None:
+        if not isinstance(creature, TransformCapability):
             raise InvalidStrategyError(
                 f"Invalid Creature '{creature.name}' "
                 "for this aggressive strategy"

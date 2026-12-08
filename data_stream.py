@@ -1,5 +1,11 @@
-import typing
-import data_processor
+from typing import Any
+
+from data_processor import (
+    DataProcessor,
+    LogProcessor,
+    NumericProcessor,
+    TextProcessor,
+)
 
 
 def get_name(class_name: str) -> str:
@@ -14,17 +20,17 @@ def get_name(class_name: str) -> str:
 
 class DataStream:
     def __init__(self) -> None:
-        self.processors: list[data_processor.DataProcessor] = []
+        self.processors: list[DataProcessor] = []
         self.totals: dict[int, int] = {}
         self.consumed: dict[int, int] = {}
 
-    def register_processor(self, proc: data_processor.DataProcessor) -> None:
+    def register_processor(self, proc: DataProcessor) -> None:
         i = len(self.processors)
         self.processors.append(proc)
         self.totals[i] = 0
         self.consumed[i] = 0
 
-    def process_stream(self, stream: list[typing.Any]) -> None:
+    def process_stream(self, stream: list[Any]) -> None:
         for data in stream:
             for i, processor in enumerate(self.processors):
                 if processor.validate(data):
@@ -64,9 +70,9 @@ def data_stream() -> None:
 
     print()
     print("Registering Numeric Processor")
-    stream.register_processor(data_processor.NumericProcessor())
+    stream.register_processor(NumericProcessor())
 
-    batch: list[typing.Any] = [
+    batch: list[Any] = [
         "Hello world",
         [3.14, -1, 2.71],
         [{"log_level": "WARNING",
@@ -83,8 +89,8 @@ def data_stream() -> None:
 
     print()
     print("Registering other data processors")
-    stream.register_processor(data_processor.TextProcessor())
-    stream.register_processor(data_processor.LogProcessor())
+    stream.register_processor(TextProcessor())
+    stream.register_processor(LogProcessor())
     print("Send the same batch again")
     stream.process_stream(batch)
     stream.print_processors_stats()

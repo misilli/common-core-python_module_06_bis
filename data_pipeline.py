@@ -1,9 +1,10 @@
-import typing
-import data_stream
-import data_processor
+from typing import Any, Protocol
+
+from data_processor import LogProcessor, NumericProcessor, TextProcessor
+from data_stream import DataStream as BaseDataStream
 
 
-class ExportPlugin(typing.Protocol):
+class ExportPlugin(Protocol):
     def process_output(self, data: list[tuple[int, str]]) -> None:
         ...
 
@@ -21,7 +22,7 @@ class JSONExport:
         print("{" + items + "}")
 
 
-class DataStream(data_stream.DataStream):
+class DataStream(BaseDataStream):
     def output_pipeline(self, nb: int, plugin: ExportPlugin) -> None:
         for i in range(len(self.processors)):
             remaining = self.totals[i] - self.consumed[i]
@@ -33,16 +34,17 @@ def data_pipeline() -> None:
     print("=== Code Nexus - Data Pipeline ===")
     print()
     print("Initialize Data Stream...")
+    print()
     stream = DataStream()
     stream.print_processors_stats()
 
     print()
     print("Registering Processors")
-    stream.register_processor(data_processor.NumericProcessor())
-    stream.register_processor(data_processor.TextProcessor())
-    stream.register_processor(data_processor.LogProcessor())
+    stream.register_processor(NumericProcessor())
+    stream.register_processor(TextProcessor())
+    stream.register_processor(LogProcessor())
 
-    batch1: list[typing.Any] = [
+    batch1: list[Any] = [
         "Hello world",
         [3.14, -1, 2.71],
         [{"log_level": "WARNING",
@@ -64,7 +66,7 @@ def data_pipeline() -> None:
     print()
     stream.print_processors_stats()
 
-    batch2: list[typing.Any] = [
+    batch2: list[Any] = [
         21,
         ["I love AI", "LLMs are wonderful", "Stay healthy"],
         [{"log_level": "ERROR", "log_message": "500 server crash"},

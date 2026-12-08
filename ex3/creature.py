@@ -1,12 +1,12 @@
-import abc
+from abc import ABC, abstractmethod
 
 
-class Creature(abc.ABC):
+class Creature(ABC):
     def __init__(self, name: str, creature_type: str) -> None:
         self.name = name
         self.creature_type = creature_type
 
-    @abc.abstractmethod
+    @abstractmethod
     def attack(self) -> str:
         ...
 
@@ -14,15 +14,15 @@ class Creature(abc.ABC):
         return f"{self.name} is a {self.creature_type} type Creature"
 
 
-class TransformCapability(abc.ABC):
+class TransformCapability(ABC):
     def __init__(self) -> None:
         self.transformed = False
 
-    @abc.abstractmethod
+    @abstractmethod
     def transform(self) -> str:
         ...
 
-    @abc.abstractmethod
+    @abstractmethod
     def revert(self) -> str:
         ...
 
@@ -81,12 +81,12 @@ class Morphagon(Creature, TransformCapability):
         return "Morphagon stabilizes its form."
 
 
-class CreatureFactory(abc.ABC):
-    @abc.abstractmethod
+class CreatureFactory(ABC):
+    @abstractmethod
     def create_base(self) -> Creature:
         ...
 
-    @abc.abstractmethod
+    @abstractmethod
     def create_evolved(self) -> Creature:
         ...
 

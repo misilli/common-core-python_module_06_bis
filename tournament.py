@@ -1,9 +1,18 @@
-import ex3
-import ex4
+from ex3 import (
+    CreatureFactory,
+    FlameFactory,
+    TransformCreatureFactory,
+)
+from ex4 import (
+    AggressiveStrategy,
+    BattleStrategy,
+    InvalidStrategyError,
+    NormalStrategy,
+)
 
 
 def battle(
-    opponents: list[tuple[ex3.CreatureFactory, ex4.BattleStrategy]],
+    opponents: list[tuple[CreatureFactory, BattleStrategy]],
 ) -> None:
     print("*** Tournament ***")
     print(f"{len(opponents)} opponents involved")
@@ -22,15 +31,15 @@ def battle(
                 print(" now fight!")
                 strategy1.act(fighter1)
                 strategy2.act(fighter2)
-    except ex4.InvalidStrategyError as error:
+    except InvalidStrategyError as error:
         print(f"Battle error, aborting tournament: {error}")
 
 
 if __name__ == "__main__":
-    flame = ex3.FlameFactory()
-    shift = ex3.TransformCreatureFactory()
-    normal = ex4.NormalStrategy()
-    aggressive = ex4.AggressiveStrategy()
+    flame = FlameFactory()
+    shift = TransformCreatureFactory()
+    normal = NormalStrategy()
+    aggressive = AggressiveStrategy()
 
     print("Tournament 0 (basic)")
     print(" [ (Flameling+Normal), (Shiftling+Aggressive) ]")

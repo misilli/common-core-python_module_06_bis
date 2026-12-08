@@ -1,7 +1,11 @@
-import ex3
+from ex3 import (
+    CreatureFactory,
+    FlameFactory,
+    TransformCreatureFactory,
+)
 
 
-def test_factory(factory: ex3.CreatureFactory) -> None:
+def test_factory(factory: CreatureFactory) -> None:
     print("Testing factory")
     base = factory.create_base()
     print(base.describe())
@@ -12,7 +16,7 @@ def test_factory(factory: ex3.CreatureFactory) -> None:
 
 
 def test_battle(
-    factory1: ex3.CreatureFactory, factory2: ex3.CreatureFactory
+    factory1: CreatureFactory, factory2: CreatureFactory
 ) -> None:
     fighter1 = factory1.create_base()
     fighter2 = factory2.create_base()
@@ -26,8 +30,8 @@ def test_battle(
 
 
 if __name__ == "__main__":
-    flame = ex3.FlameFactory()
-    transform = ex3.TransformCreatureFactory()
+    flame = FlameFactory()
+    transform = TransformCreatureFactory()
     test_factory(flame)
     print()
     test_factory(transform)
