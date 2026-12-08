@@ -87,21 +87,20 @@ class LogProcessor(DataProcessor):
             return True
         return False
 
-    def _format(self, entry: dict[str, str]) -> str:
-        if "log_level" in entry and "log_message" in entry:
-            return f"{entry['log_level']}: {entry['log_message']}"
-        return ", ".join(
-            f"{key}: {value}" for key, value in entry.items()
-        )
-
     def ingest(self, data: dict[str, str] | list[dict[str, str]]) -> None:
         if not self.validate(data):
             raise ValueError("Improper log data")
-        if isinstance(data, list):
-            for entry in data:
-                self._data.append(self._format(entry))
-        else:
-            self._data.append(self._format(data))
+        entries = data if isinstance(data, list) else [data]
+        for entry in entries:
+            if "log_level" in entry and "log_message" in entry:
+                self._data.append(
+                    f"{entry['log_level']}: {entry['log_message']}"
+                )
+            else:
+                parts: list[str] = []
+                for key, value in entry.items():
+                    parts.append(f"{key}: {value}")
+                self._data.append(", ".join(parts))
 
 
 def main() -> None:
